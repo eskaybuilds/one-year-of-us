@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="intro-open">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -617,6 +617,78 @@
         }
       }
 
+      /* Welcome screen (the tap here is what lets the music play) */
+      html.intro-open,
+      html.intro-open body {
+        overflow: hidden;
+      }
+      .intro {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        padding-inline: 24px;
+        text-align: center;
+        color: var(--cream);
+        background:
+          radial-gradient(circle at 50% 35%, rgba(233, 185, 189, 0.25), transparent 60%),
+          var(--wine);
+        transition:
+          opacity 0.9s ease,
+          visibility 0.9s ease;
+      }
+      .intro.gone {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .intro .eyebrow {
+        color: #e6c38f;
+      }
+      .intro h2 {
+        color: var(--cream);
+        font-size: clamp(40px, 7vw, 72px);
+        margin: 8px 0 36px;
+      }
+      .intro h2 em {
+        color: #e6c38f;
+      }
+      .intro-btn {
+        font: 500 17px var(--sans);
+        letter-spacing: 0.04em;
+        border: 0;
+        cursor: pointer;
+        background: var(--cream);
+        color: var(--wine);
+        padding: 16px 40px;
+        border-radius: 999px;
+        animation: glow 2.4s ease-in-out infinite;
+      }
+      .intro-btn:focus-visible {
+        outline: 2px solid #e6c38f;
+        outline-offset: 4px;
+      }
+      @keyframes glow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(251, 246, 241, 0.35);
+        }
+        50% {
+          box-shadow: 0 0 0 16px rgba(251, 246, 241, 0);
+        }
+      }
+      .intro small {
+        display: block;
+        margin-top: 22px;
+        font-size: 14px;
+        opacity: 0.65;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .intro-btn {
+          animation: none;
+        }
+      }
+
       /* Reveal on scroll */
       .reveal {
         opacity: 0;
@@ -682,6 +754,15 @@
     </style>
   </head>
   <body>
+    <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">For <span data-fill="partnerName"></span></p>
+        <h2 id="intro-title">Something made<br /><em>just for you</em></h2>
+        <button class="intro-btn" id="intro-btn">Open ♥</button>
+        <small>Turn your sound on 🔊</small>
+      </div>
+    </div>
+
     <div class="hearts" aria-hidden="true"></div>
 
     <main>
@@ -1070,7 +1151,22 @@
         }
       });
 
-      // Browsers need a tap/click before sound can play — start on the first one
+      // Try to start the music as soon as the page loads. Most browsers block
+      // sound until the first tap, so the welcome screen's "Open" tap starts it.
+      playMusic();
+
+      const intro = document.getElementById("intro");
+      const introBtn = document.getElementById("intro-btn");
+      introBtn.focus();
+      introBtn.addEventListener("click", () => {
+        if (!userPaused) playMusic();
+        if (!reduce) burstHearts(introBtn, 30, 320);
+        intro.classList.add("gone");
+        document.documentElement.classList.remove("intro-open");
+        setTimeout(() => intro.remove(), 1000);
+      });
+
+      // Fallback: start on the first tap/click anywhere
       function startOnFirstTouch(e) {
         if (musicBtn.contains(e.target)) return;
         ["pointerdown", "keydown"].forEach((t) =>
