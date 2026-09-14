@@ -803,11 +803,11 @@
       </button>
     </div>
 
-    <button class="music-btn" id="music-btn" aria-label="Play our song" hidden>
+    <button class="music-btn" id="music-btn" aria-label="Play 💞" hidden>
       <span class="icon" aria-hidden="true"
         ><span class="note">♪</span
         ><span class="bars"><i></i><i></i><i></i></span></span
-      ><span class="label" id="music-label">Play our song</span>
+      ><span class="label" id="music-label">Play 💞</span>
     </button>
 
     <script>
@@ -1020,14 +1020,18 @@
         let i = 0;
         fadeTimer = setInterval(() => {
           i++;
-          song.volume = Math.min(1, Math.max(0, from + ((target - from) * i) / steps));
+          song.volume = Math.min(
+            1,
+            Math.max(0, from + ((target - from) * i) / steps),
+          );
           if (i >= steps) {
             clearInterval(fadeTimer);
             if (then) then();
           }
         }, 40);
       }
-      const fullVolume = () => (ducked ? CONFIG.musicVolume * 0.2 : CONFIG.musicVolume);
+      const fullVolume = () =>
+        ducked ? CONFIG.musicVolume * 0.2 : CONFIG.musicVolume;
 
       function playMusic() {
         song
@@ -1052,7 +1056,9 @@
       }
 
       // Only show the button once the song file is found
-      song.addEventListener("canplay", () => (musicBtn.hidden = false), { once: true });
+      song.addEventListener("canplay", () => (musicBtn.hidden = false), {
+        once: true,
+      });
 
       musicBtn.addEventListener("click", () => {
         if (song.paused || !musicBtn.classList.contains("playing")) {
