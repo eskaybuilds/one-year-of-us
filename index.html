@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One Year of Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fbf6f1;
+        --blush: #f4dcdd;
+        --blush-deep: #e9b9bd;
+        --wine: #5b1f2c;
+        --wine-soft: #8a3a4a;
+        --gold: #b48a4c;
+        --ink: #2e2226;
+        --muted: #7a6a6e;
+        --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding-inline: 20px;
+      }
+      section {
+        padding-block: 96px;
+        position: relative;
+      }
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 500;
+        margin: 0 0 12px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 500;
+        color: var(--wine);
+        margin: 0;
+        line-height: 1.1;
+      }
+      h2 {
+        font-size: clamp(36px, 5vw, 54px);
+      }
+      .center {
+        text-align: center;
+      }
+
+      /* Floating hearts */
+      .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .hearts span {
+        position: absolute;
+        bottom: -40px;
+        color: var(--blush-deep);
+        opacity: 0.45;
+        animation: rise linear infinite;
+      }
+      @keyframes rise {
+        to {
+          transform: translateY(-115vh) rotate(25deg);
+          opacity: 0;
+        }
+      }
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Arch photo frame (a nod to the arched niches) */
+      .arch {
+        position: relative;
+        border-radius: 999px 999px 18px 18px;
+        overflow: hidden;
+        background: linear-gradient(160deg, var(--blush), var(--blush-deep));
+        box-shadow: 0 30px 60px -30px rgba(91, 31, 44, 0.45);
+        aspect-ratio: 3 / 4;
+        max-width: 100%;
+      }
+      .arch img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .arch.missing img {
+        display: none;
+      }
+      .arch.missing::after {
+        content: attr(data-label);
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: var(--serif);
+        font-style: italic;
+        color: var(--wine-soft);
+        font-size: 20px;
+        padding: 20px;
+        text-align: center;
+      }
+      .arch-outline {
+        position: relative;
+        padding: 12px;
+      }
+      .arch-outline::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--gold);
+        border-radius: 999px 999px 24px 24px;
+        opacity: 0.6;
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-block: 64px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(52px, 8vw, 96px);
+        letter-spacing: -0.01em;
+      }
+      .hero h1 em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .hero p.lead {
+        font-size: 19px;
+        color: var(--muted);
+        max-width: 30em;
+        margin: 24px 0 32px;
+      }
+      .hero .date {
+        font-family: var(--serif);
+        font-size: 22px;
+        color: var(--wine-soft);
+        font-style: italic;
+      }
+      .hero .arch-outline {
+        max-width: 420px;
+        margin-inline: auto;
+        width: 100%;
+      }
+      .scroll-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--wine);
+        text-decoration: none;
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-top: 28px;
+      }
+      .scroll-cue span {
+        display: inline-block;
+        animation: bob 2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(5px);
+        }
+      }
+
+      /* Counter */
+      .counter-section {
+        background: var(--wine);
+        color: var(--cream);
+      }
+      .counter-section h2 {
+        color: var(--cream);
+      }
+      .counter-section .eyebrow {
+        color: #e6c38f;
+      }
+      .counter {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 44px;
+      }
+      .tile {
+        border: 1px solid rgba(251, 246, 241, 0.2);
+        border-radius: 18px;
+        padding: 28px 12px;
+        text-align: center;
+        background: rgba(251, 246, 241, 0.04);
+      }
+      .tile b {
+        display: block;
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(40px, 6vw, 68px);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile small {
+        display: block;
+        margin-top: 10px;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        opacity: 0.7;
+      }
+      .counter-note {
+        margin-top: 28px;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 22px;
+        opacity: 0.85;
+      }
+
+      /* You & Me */
+      .duo {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 32px;
+        align-items: center;
+        margin-top: 56px;
+      }
+      .duo figure {
+        margin: 0;
+        text-align: center;
+      }
+      .duo figcaption {
+        margin-top: 18px;
+        font-family: var(--serif);
+        font-size: 30px;
+        color: var(--wine);
+      }
+      .duo figcaption small {
+        display: block;
+        font-family: var(--sans);
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .amp {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 90px;
+        color: var(--gold);
+        line-height: 1;
+      }
+
+      /* Reasons */
+      .reason-box {
+        max-width: 720px;
+        margin: 48px auto 0;
+        background: #fff;
+        border-radius: 28px;
+        padding: 56px 40px 40px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 30px 60px -40px rgba(91, 31, 44, 0.5);
+      }
+      .reason-text {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(28px, 4vw, 40px);
+        color: var(--wine);
+        line-height: 1.25;
+        min-height: 3.2em;
+        display: grid;
+        place-items: center;
+        margin: 14px 0 28px;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+      }
+      .reason-text.fade {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      .btn {
+        font: 500 15px var(--sans);
+        letter-spacing: 0.04em;
+        border: 0;
+        cursor: pointer;
+        background: var(--wine);
+        color: var(--cream);
+        padding: 14px 28px;
+        border-radius: 999px;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+      .btn:hover {
+        background: var(--wine-soft);
+        transform: translateY(-2px);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      /* Letter */
+      .letter {
+        max-width: 720px;
+        margin: 48px auto 0;
+        background: #fffdf9;
+        border-radius: 6px;
+        padding: 56px clamp(24px, 6vw, 64px);
+        position: relative;
+        box-shadow:
+          0 1px 0 #efe3d8,
+          0 30px 60px -40px rgba(91, 31, 44, 0.45);
+        font-family: var(--serif);
+        font-size: 22px;
+        line-height: 1.7;
+        color: var(--ink);
+      }
+      .letter::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(
+          90deg,
+          var(--blush-deep),
+          var(--gold),
+          var(--blush-deep)
+        );
+        border-radius: 6px 6px 0 0;
+      }
+      .letter p {
+        margin: 0 0 1em;
+      }
+      .letter .sign {
+        text-align: right;
+        font-style: italic;
+        color: var(--wine);
+        margin-top: 1.5em;
+      }
+
+      /* Finale */
+      .finale {
+        text-align: center;
+        padding-block: 120px 140px;
+      }
+      .finale h2 {
+        font-size: clamp(44px, 7vw, 84px);
+      }
+      .finale p {
+        color: var(--muted);
+        font-size: 19px;
+        margin: 18px auto 36px;
+        max-width: 30em;
+      }
+      .burst {
+        position: fixed;
+        pointer-events: none;
+        z-index: 50;
+        font-size: 22px;
+        animation: burst 1.6s ease-out forwards;
+      }
+      @keyframes burst {
+        0% {
+          transform: translate(0, 0) scale(0.4);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--dx), var(--dy)) scale(1.2)
+            rotate(var(--rot));
+          opacity: 0;
+        }
+      }
+      footer {
+        text-align: center;
+        padding-block: 0 48px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* "I love you" voice button */
+      .say {
+        position: fixed;
+        right: 20px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+      }
+      .say-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        cursor: pointer;
+        background: var(--wine);
+        color: var(--cream);
+        font: 500 15px var(--sans);
+        padding: 10px 20px 10px 10px;
+        border-radius: 999px;
+        box-shadow: 0 16px 34px -14px rgba(91, 31, 44, 0.7);
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+      .say-btn:hover {
+        background: var(--wine-soft);
+        transform: translateY(-2px);
+      }
+      .say-btn:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .say-btn .icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(251, 246, 241, 0.14);
+        display: grid;
+        place-items: center;
+        font-size: 16px;
+      }
+      .say-btn.speaking .icon {
+        animation: pulse 0.8s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.2);
+          background: rgba(251, 246, 241, 0.3);
+        }
+      }
+      .say-bubble {
+        background: #fff;
+        border-radius: 20px 20px 6px 20px;
+        padding: 16px 22px;
+        max-width: min(300px, calc(100vw - 40px));
+        box-shadow: 0 20px 40px -24px rgba(91, 31, 44, 0.55);
+        text-align: right;
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+        transform-origin: bottom right;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        pointer-events: none;
+      }
+      .say-bubble.show {
+        opacity: 1;
+        transform: none;
+      }
+      .say-bubble .lang {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .say-bubble .phrase {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 32px;
+        color: var(--wine);
+        line-height: 1.15;
+        margin-top: 4px;
+      }
+      .say-bubble .roman {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .say-bubble .roman:empty {
+        display: none;
+      }
+      @media (max-width: 520px) {
+        .say {
+          right: 16px;
+          bottom: calc(16px + env(safe-area-inset-bottom));
+        }
+        .say-btn .label {
+          display: none;
+        }
+        .say-btn {
+          padding: 10px;
+        }
+      }
+
+      /* Reveal on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 820px) {
+        section {
+          padding-block: 72px;
+        }
+        .hero {
+          min-height: auto;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          text-align: center;
+        }
+        .hero p.lead {
+          margin-inline: auto;
+        }
+        .hero .arch-outline {
+          max-width: 320px;
+        }
+        .counter {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .duo {
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .amp {
+          display: none;
+        }
+        .duo figcaption {
+          font-size: 24px;
+        }
+        .reason-box {
+          padding: 44px 22px 32px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hearts,
+        .scroll-cue span {
+          display: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts" aria-hidden="true"></div>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">Our first anniversary</p>
+            <h1>One year<br />of <em>us.</em></h1>
+            <p class="lead" data-fill="heroLine"></p>
+            <div class="date" data-fill="dateLine"></div>
+            <a class="scroll-cue" href="#counter">Our story <span>↓</span></a>
+          </div>
+          <div class="arch-outline reveal">
+            <div class="arch" data-label="Add photos/us.jpg">
+              <img src="photos/us.JPG" alt="The two of us together" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COUNTER -->
+      <section class="counter-section center" id="counter">
+        <div class="wrap">
+          <p class="eyebrow">Every second counts</p>
+          <h2>We've been together for</h2>
+          <div class="counter" role="timer" aria-live="off">
+            <div class="tile"><b id="c-days">0</b><small>Days</small></div>
+            <div class="tile"><b id="c-hours">0</b><small>Hours</small></div>
+            <div class="tile"><b id="c-mins">0</b><small>Minutes</small></div>
+            <div class="tile"><b id="c-secs">0</b><small>Seconds</small></div>
+          </div>
+          <p class="counter-note">
+            …and I'd choose every single one of them again.
+          </p>
+        </div>
+      </section>
+
+      <!-- YOU & ME -->
+      <section class="center">
+        <div class="wrap">
+          <p class="eyebrow">The two of us</p>
+          <h2>#PowerCouple</h2>
+          <div class="duo">
+            <figure class="reveal">
+              <div class="arch" data-label="Add photos/you.jpg">
+                <img src="photos/you.PNG" alt="You" />
+              </div>
+              <figcaption>
+                <span data-fill="partnerName"></span
+                ><small>my favourite person</small>
+              </figcaption>
+            </figure>
+            <div class="amp" aria-hidden="true">&amp;</div>
+            <figure class="reveal">
+              <div class="arch" data-label="Add photos/me.jpg">
+                <img src="photos/me.jpg" alt="Me" />
+              </div>
+              <figcaption>
+                <span data-fill="myName"></span><small>the luckiest one</small>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- REASONS -->
+      <section>
+        <div class="wrap center">
+          <p class="eyebrow">Just a few of them</p>
+          <h2>Reasons I love you</h2>
+          <div class="reason-box reveal">
+            <div class="reason-text" id="reason-text"></div>
+            <button class="btn" id="reason-btn">Tell me another ♥</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LETTER -->
+      <section>
+        <div class="wrap center">
+          <p class="eyebrow">From my heart</p>
+          <h2>A letter for you</h2>
+        </div>
+        <div class="wrap">
+          <article class="letter reveal" id="letter"></article>
+        </div>
+      </section>
+
+      <!-- FINALE -->
+      <section class="finale">
+        <div class="wrap">
+          <p class="eyebrow">Here's to forever</p>
+          <h2>Happy anniversary,<br /><em data-fill="partnerName"></em></h2>
+          <p>
+            One year down, a lifetime to go. I can't wait to see what we write
+            next.
+          </p>
+          <button class="btn" id="surprise">Tap for a surprise</button>
+        </div>
+      </section>
+
+      <footer>Made with love, just for you ♥</footer>
+    </main>
+
+    <div class="say">
+      <div class="say-bubble" id="say-bubble" aria-live="polite">
+        <div class="lang" id="say-lang"></div>
+        <div class="phrase" id="say-phrase"></div>
+        <div class="roman" id="say-roman"></div>
+      </div>
+      <button
+        class="say-btn"
+        id="say-btn"
+        aria-label="Say I love you in a random language"
+      >
+        <span class="icon" aria-hidden="true">♥</span
+        ><span class="label">I love you in…</span>
+      </button>
+    </div>
+
+    <script>
+      /* ============================================================
+   EDIT EVERYTHING HERE ✏️
+   ============================================================ */
+      const CONFIG = {
+        partnerName: "Omolabake", // her name
+        myName: "Boluwatife", // your name
+        startDate: "2025-09-14T00:00:00", // the day it all started
+
+        reasons: [
+          "My drama queen 👸, 365 days of you",
+          "Your smile can light up an entire room.",
+          "You make ordinary days feel like something special.",
+          "The way you laugh at my worst jokes.",
+          "You believe in me, even when I forget to.",
+          "You're my calm when everything is loud.",
+          "How beautiful you are — inside and out.",
+          "Every conversation with you feels like home.",
+          "You make me want to be a better person.",
+          "You always know exactly what I need.",
+          "Our late-night talks are my favourite thing.",
+          "You're my best friend and my greatest love.",
+          "Because a whole year still isn't enough.",
+        ],
+
+        letter: [
+          "Omolabake,",
+          "A year ago I had no idea how much my life was about to change. Then you came along, and suddenly everything felt brighter, softer, and more like it was meant to be.",
+          "Thank you for every laugh, every late night, every hard day you made easier, and every good day you made better. Thank you for being patient with me, for choosing me, and for letting me love you.",
+          "This is only our first chapter. I can't wait for all the ones still to come.",
+          "Omo, this one year with you has been nothing but a vibe ",
+        ],
+
+        // "I love you" button — add or remove languages freely.
+        // lang = voice code, roman = optional pronunciation under the phrase,
+        // audio = optional recording to play instead of the computer voice.
+        loveYou: [
+          { name: "English", lang: "en-US", text: "I love you" },
+          { name: "French", lang: "fr-FR", text: "Je t'aime" },
+          { name: "Spanish", lang: "es-ES", text: "Te amo" },
+          { name: "Italian", lang: "it-IT", text: "Ti amo" },
+          { name: "Portuguese", lang: "pt-BR", text: "Eu te amo" },
+          { name: "German", lang: "de-DE", text: "Ich liebe dich" },
+          { name: "Dutch", lang: "nl-NL", text: "Ik hou van jou" },
+          { name: "Swedish", lang: "sv-SE", text: "Jag älskar dig" },
+          { name: "Turkish", lang: "tr-TR", text: "Seni seviyorum" },
+          { name: "Indonesian", lang: "id-ID", text: "Aku cinta kamu" },
+          { name: "Swahili", lang: "sw-KE", text: "Nakupenda" },
+          {
+            name: "Russian",
+            lang: "ru-RU",
+            text: "Я тебя люблю",
+            roman: "Ya tebya lyublyu",
+          },
+          { name: "Greek", lang: "el-GR", text: "Σ' αγαπώ", roman: "S' agapó" },
+          {
+            name: "Japanese",
+            lang: "ja-JP",
+            text: "愛してる",
+            roman: "Aishiteru",
+          },
+          { name: "Korean", lang: "ko-KR", text: "사랑해", roman: "Saranghae" },
+          { name: "Chinese", lang: "zh-CN", text: "我爱你", roman: "Wǒ ài nǐ" },
+          { name: "Arabic", lang: "ar-SA", text: "أُحِبُّكِ", roman: "Uhibbuki" },
+          // Most devices have no Yoruba voice — record yourself saying it,
+          // save it as audio/yoruba.m4a, then uncomment this line:
+          // { name: "Yoruba", lang: "yo-NG", text: "Mo nífẹ̀ẹ́ rẹ", audio: "audio/yoruba.m4a" },
+        ],
+      };
+      /* ============================================================ */
+
+      // Fill names & text
+      const start = new Date(CONFIG.startDate);
+      const fills = {
+        partnerName: CONFIG.partnerName,
+        myName: CONFIG.myName,
+        heroLine: `To ${CONFIG.partnerName} — twelve months of laughter, late nights, and falling for you a little more every day.`,
+        dateLine:
+          start.toLocaleDateString(undefined, {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }) + " — forever",
+      };
+      document
+        .querySelectorAll("[data-fill]")
+        .forEach((el) => (el.textContent = fills[el.dataset.fill]));
+
+      // Photo fallbacks
+      document.querySelectorAll(".arch img").forEach((img) => {
+        const mark = () => img.closest(".arch").classList.add("missing");
+        if (img.complete && !img.naturalWidth) mark();
+        img.addEventListener("error", mark);
+      });
+
+      // Live counter
+      const pad = (n) => String(n).padStart(2, "0");
+      function tick() {
+        let s = Math.max(0, Math.floor((Date.now() - start) / 1000));
+        const d = Math.floor(s / 86400);
+        s %= 86400;
+        const h = Math.floor(s / 3600);
+        s %= 3600;
+        const m = Math.floor(s / 60);
+        s %= 60;
+        document.getElementById("c-days").textContent = d;
+        document.getElementById("c-hours").textContent = pad(h);
+        document.getElementById("c-mins").textContent = pad(m);
+        document.getElementById("c-secs").textContent = pad(s);
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Reasons deck
+      let ri = 0;
+      const rText = document.getElementById("reason-text");
+      function showReason() {
+        rText.textContent = CONFIG.reasons[ri];
+      }
+      showReason();
+      document.getElementById("reason-btn").addEventListener("click", () => {
+        rText.classList.add("fade");
+        setTimeout(() => {
+          ri = (ri + 1) % CONFIG.reasons.length;
+          showReason();
+          rText.classList.remove("fade");
+        }, 350);
+      });
+
+      // Letter
+      const letter = document.getElementById("letter");
+      CONFIG.letter.forEach((line) => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        letter.appendChild(p);
+      });
+      const sign = document.createElement("p");
+      sign.className = "sign";
+      sign.textContent = `Forever yours, ${CONFIG.myName} ♥`;
+      letter.appendChild(sign);
+
+      // Floating background hearts
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) {
+        const box = document.querySelector(".hearts");
+        for (let i = 0; i < 14; i++) {
+          const h = document.createElement("span");
+          h.textContent = "♥";
+          h.style.left = Math.random() * 100 + "%";
+          h.style.fontSize = 10 + Math.random() * 18 + "px";
+          h.style.animationDuration = 14 + Math.random() * 16 + "s";
+          h.style.animationDelay = -Math.random() * 30 + "s";
+          box.appendChild(h);
+        }
+      }
+
+      // Heart burst from an element
+      function burstHearts(target, count = 40, spread = 380) {
+        const r = target.getBoundingClientRect();
+        const x = r.left + r.width / 2,
+          y = r.top + r.height / 2;
+        const glyphs = ["♥", "❤", "💕", "✨", "💖"];
+        for (let i = 0; i < count; i++) {
+          const s = document.createElement("span");
+          s.className = "burst";
+          s.textContent = glyphs[i % glyphs.length];
+          const a = Math.random() * Math.PI * 2,
+            dist = spread * (0.3 + Math.random() * 0.7);
+          s.style.left = x + "px";
+          s.style.top = y + "px";
+          s.style.color = i % 2 ? "#8a3a4a" : "#e9b9bd";
+          s.style.setProperty("--dx", Math.cos(a) * dist + "px");
+          s.style.setProperty("--dy", Math.sin(a) * dist - 80 + "px");
+          s.style.setProperty("--rot", Math.random() * 90 - 45 + "deg");
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1700);
+        }
+      }
+
+      document.getElementById("surprise").addEventListener("click", (e) => {
+        burstHearts(e.currentTarget);
+        e.currentTarget.textContent = "I love you ♥";
+      });
+
+      // "I love you" in a random language
+      const sayBtn = document.getElementById("say-btn");
+      const bubble = document.getElementById("say-bubble");
+      const synth = window.speechSynthesis;
+      let lastPhrase = null,
+        hideTimer,
+        clip;
+
+      const norm = (s) => s.replace("_", "-").toLowerCase();
+      function voiceFor(lang) {
+        if (!synth) return null;
+        const voices = synth.getVoices();
+        return (
+          voices.find((v) => norm(v.lang) === norm(lang)) ||
+          voices.find(
+            (v) => norm(v.lang).split("-")[0] === norm(lang).split("-")[0],
+          ) ||
+          null
+        );
+      }
+      if (synth) synth.getVoices(); // warm up the voice list
+
+      function sayILoveYou() {
+        // Only pick languages this device can actually pronounce
+        const hasVoices = synth && synth.getVoices().length > 0;
+        let pool = CONFIG.loveYou.filter(
+          (p) => p.audio || !hasVoices || voiceFor(p.lang),
+        );
+        if (!pool.length) pool = CONFIG.loveYou;
+        if (pool.length > 1) pool = pool.filter((p) => p !== lastPhrase);
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        lastPhrase = pick;
+
+        document.getElementById("say-lang").textContent = pick.name;
+        document.getElementById("say-phrase").textContent = pick.text;
+        document.getElementById("say-roman").textContent = pick.roman || "";
+        bubble.classList.add("show");
+        clearTimeout(hideTimer);
+        if (!reduce) burstHearts(sayBtn, 14, 140);
+
+        const done = () => {
+          sayBtn.classList.remove("speaking");
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => bubble.classList.remove("show"), 2500);
+        };
+
+        if (synth) synth.cancel();
+        if (clip) clip.pause();
+
+        if (pick.audio) {
+          clip = new Audio(pick.audio);
+          clip.onplay = () => sayBtn.classList.add("speaking");
+          clip.onended = clip.onerror = done;
+          clip.play().catch(done);
+          return;
+        }
+        if (!synth) return done();
+
+        const u = new SpeechSynthesisUtterance(pick.text);
+        u.lang = pick.lang;
+        const v = voiceFor(pick.lang);
+        if (v) u.voice = v;
+        u.rate = 0.85;
+        u.onstart = () => sayBtn.classList.add("speaking");
+        u.onend = u.onerror = done;
+        synth.speak(u);
+      }
+      sayBtn.addEventListener("click", sayILoveYou);
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("in");
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
