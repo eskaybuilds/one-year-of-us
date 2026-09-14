@@ -522,6 +522,101 @@
         }
       }
 
+      /* Background music toggle */
+      .music-btn {
+        position: fixed;
+        left: 20px;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        z-index: 40;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(91, 31, 44, 0.15);
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: var(--wine);
+        font: 500 15px var(--sans);
+        padding: 10px 18px 10px 10px;
+        border-radius: 999px;
+        box-shadow: 0 16px 34px -18px rgba(91, 31, 44, 0.5);
+        transition: transform 0.2s ease;
+      }
+      .music-btn:hover {
+        transform: translateY(-2px);
+      }
+      .music-btn:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .music-btn .icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--blush);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+      }
+      .music-btn .note {
+        font-size: 16px;
+      }
+      .music-btn .bars {
+        display: none;
+        align-items: flex-end;
+        gap: 3px;
+        height: 14px;
+      }
+      .music-btn .bars i {
+        width: 3px;
+        height: 100%;
+        background: var(--wine);
+        border-radius: 2px;
+        animation: eq 0.9s ease-in-out infinite;
+      }
+      .music-btn .bars i:nth-child(2) {
+        animation-delay: -0.3s;
+      }
+      .music-btn .bars i:nth-child(3) {
+        animation-delay: -0.6s;
+      }
+      @keyframes eq {
+        0%,
+        100% {
+          transform: scaleY(0.3);
+        }
+        50% {
+          transform: scaleY(1);
+        }
+      }
+      .music-btn .bars i {
+        transform-origin: bottom;
+      }
+      .music-btn.playing .note {
+        display: none;
+      }
+      .music-btn.playing .bars {
+        display: flex;
+      }
+      @media (max-width: 520px) {
+        .music-btn {
+          left: 16px;
+          bottom: calc(16px + env(safe-area-inset-bottom));
+          padding: 10px;
+        }
+        .music-btn .label {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .music-btn .bars i {
+          animation: none;
+          transform: scaleY(0.7);
+        }
+      }
+
       /* Reveal on scroll */
       .reveal {
         opacity: 0;
@@ -708,6 +803,13 @@
       </button>
     </div>
 
+    <button class="music-btn" id="music-btn" aria-label="Play our song" hidden>
+      <span class="icon" aria-hidden="true"
+        ><span class="note">♪</span
+        ><span class="bars"><i></i><i></i><i></i></span></span
+      ><span class="label" id="music-label">Play our song</span>
+    </button>
+
     <script>
       /* ============================================================
    EDIT EVERYTHING HERE ✏️
@@ -716,6 +818,10 @@
         partnerName: "Omolabake", // her name
         myName: "Boluwatife", // your name
         startDate: "2025-09-14T00:00:00", // the day it all started
+
+        // Background music
+        music: "photos/audio.mp3",
+        musicVolume: 0.4, // 0 to 1
 
         reasons: [
           "Your smile can light up an entire room.",
@@ -896,6 +1002,91 @@
         e.currentTarget.textContent = "I love you ♥";
       });
 
+      // Background music
+      const musicBtn = document.getElementById("music-btn");
+      const musicLabel = document.getElementById("music-label");
+      const song = new Audio(CONFIG.music);
+      song.loop = true;
+      song.preload = "auto";
+      song.volume = 0;
+      let userPaused = false,
+        ducked = false,
+        fadeTimer;
+
+      function fadeTo(target, ms = 1200, then) {
+        clearInterval(fadeTimer);
+        const from = song.volume,
+          steps = Math.max(1, Math.round(ms / 40));
+        let i = 0;
+        fadeTimer = setInterval(() => {
+          i++;
+          song.volume = Math.min(1, Math.max(0, from + ((target - from) * i) / steps));
+          if (i >= steps) {
+            clearInterval(fadeTimer);
+            if (then) then();
+          }
+        }, 40);
+      }
+      const fullVolume = () => (ducked ? CONFIG.musicVolume * 0.2 : CONFIG.musicVolume);
+
+      function playMusic() {
+        song
+          .play()
+          .then(() => {
+            fadeTo(fullVolume());
+            musicBtn.classList.add("playing");
+            musicLabel.textContent = "Pause music";
+            musicBtn.setAttribute("aria-label", "Pause music");
+          })
+          .catch(() => {});
+      }
+      function pauseMusic() {
+        fadeTo(0, 500, () => song.pause());
+        musicBtn.classList.remove("playing");
+        musicLabel.textContent = "Play our song";
+        musicBtn.setAttribute("aria-label", "Play our song");
+      }
+      function duckMusic(on) {
+        ducked = on;
+        if (!song.paused) fadeTo(fullVolume(), 400);
+      }
+
+      // Only show the button once the song file is found
+      song.addEventListener("canplay", () => (musicBtn.hidden = false), { once: true });
+
+      musicBtn.addEventListener("click", () => {
+        if (song.paused || !musicBtn.classList.contains("playing")) {
+          userPaused = false;
+          playMusic();
+        } else {
+          userPaused = true;
+          pauseMusic();
+        }
+      });
+
+      // Browsers need a tap/click before sound can play — start on the first one
+      function startOnFirstTouch(e) {
+        if (musicBtn.contains(e.target)) return;
+        ["pointerdown", "keydown"].forEach((t) =>
+          document.removeEventListener(t, startOnFirstTouch),
+        );
+        if (!userPaused) playMusic();
+      }
+      ["pointerdown", "keydown"].forEach((t) =>
+        document.addEventListener(t, startOnFirstTouch),
+      );
+
+      // Pause when she switches tabs, resume when she comes back
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && !song.paused) {
+          song.pause();
+          song.dataset.resume = "1";
+        } else if (!document.hidden && song.dataset.resume) {
+          delete song.dataset.resume;
+          if (!userPaused) song.play().catch(() => {});
+        }
+      });
+
       // "I love you" in a random language
       const sayBtn = document.getElementById("say-btn");
       const bubble = document.getElementById("say-bubble");
@@ -935,8 +1126,10 @@
         bubble.classList.add("show");
         clearTimeout(hideTimer);
         if (!reduce) burstHearts(sayBtn, 14, 140);
+        duckMusic(true);
 
         const done = () => {
+          duckMusic(false);
           sayBtn.classList.remove("speaking");
           clearTimeout(hideTimer);
           hideTimer = setTimeout(() => bubble.classList.remove("show"), 2500);
